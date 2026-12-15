@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{Direct comparison of two functionals\\ for instance-optimal identity testing}
+\author{Lane 26 research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Canonne's COLT 2024 Open Question 2 by giving elementary
+inequalities in both directions between the truncated $\ell_{2/3}$ quasinorm
+and the inverse Peetre $K$-functional. A box-constrained certificate for the
+inverse is rounded to a small support. Conversely, a threshold on the
+retained cube roots gives a support certificate for the inverse.
+Both comparisons hold on countable domains, without a distribution-testing
+argument. Two-level distributions demonstrate why a tolerance shift and a
+factor depending on tolerance cannot simply be dropped.
+\end{abstract}
+
+\section{Definitions and statement}
+Let $q=(q_1,q_2,\ldots)$ be a nonincreasing discrete probability vector,
+padded by zeros when finite. For $a>0$ let $R(a)$ be the shortest prefix of
+the coordinates $2,3,\ldots$ such that the total mass of the other light
+coordinates is at most $a$. In the notation of Canonne~\cite{Canonne}, let
+\[
+ V(a)=\Phi_{\rm VV}(q,a)=\left(\sum_{i\in R(a)}q_i^{2/3}\right)^{3/2},
+ \qquad
+ B(a)=\Phi_{\rm BCG}(q,a)=\inf\{t\ge0:K(t)\ge1-2a\},
+\]
+where $K(t)=\inf_{x+y=q}(\norm{x}_1+t\norm{y}_2)$. We use $0<a<1/2$
+for $B$. The reference vector $q$ is suppressed in $V$ and $B$.
+
+\begin{theorem}\label{thm:main}
+For every discrete probability vector $q$, $0<e<1/2$, and $0<d<2e$,
+\[
+          V(e)\le 2 B(e/4),
+          \qquad B(e)^2\le 1+\frac{V(d)^2}{(2e-d)^2}.
+\]
+\end{theorem}
+
+Canonne's Open Question 2 asks for a direct proof of the comparisons suggested
+by equations (1) and (3) in~\cite{Canonne}. Comparing opposite sides of those
+bounds gives $V(e)\lesssim\max(e,B(e/18))$ and
+$e B(e)\lesssim\max(e,V(e/16))$. Theorem~\ref{thm:main} proves both
+directly: $B(e/4)\le B(e/18)$ by monotonicity; putting $d=e/16$ in the second
+bound gives
+\[
+   e B(e) \le \sqrt{1+(16/31)^2}\max(e,V(e/16)).
+\]
+The exact characterization of testing sample complexity (Question 1) and
+the lower-bound repair (Question 3) are separate questions.
+
+\section{A box certificate for the inverse}
+\begin{lemma}\label{lem:box}
+Put $w=1-2a$. Every $u$ in the coordinatewise box $[0,1]$ with
+$\norm{u}_2<\infty$ and $\sum_i q_i u_i\ge w$ gives
+$B(a)\le\norm{u}_2$. There is a $c>0$ for which
+$u_i=\min(1,q_i/c)$ satisfies $\sum_iq_i u_i=w$ and
+$B(a)=\norm{u}_2$.
+\end{lemma}
+\begin{proof}
+For any decomposition $q=x+y$,
+$\sum_i q_i u_i\le\norm{x}_1+\norm{u}_2\norm{y}_2$ by the box constraints
+and Cauchy--Schwarz. This gives the first claim. In the clamped family the
+sum $\sum_i q_i\min(1,q_i/c)$ is continuous in $c>0$, with limits $1$
+as $c\downarrow0$ and $0$ as $c\to\infty$, by domination by $(q_i)$.
+Choose $c$ giving $w$. Then $t_*=\norm{u}_2$ is finite since $u_i\le q_i/c$,
+and positive since $w>0$.
+Take $y=cu$ and $x=q-y$. We have $x\ge0$ and $u_i=1$ whenever $x_i>0$.
+Thus $w=\norm{x}_1+c t_*^2$. At $t_*$ this split costs $w$, and at any
+$t<t_*$ it costs strictly less. Therefore $t_*=B(a)$.
+\end{proof}
+
+\section{Two directions}
+\paragraph{Round the inverse certificate.}
+Use Lemma~\ref{lem:box} at $a=e/4$. The set $H=\{i:u_i\ge1/2\}$ has
+$|H|\le4 B(e/4)^2$. Outside $H$, $1-u_i\ge1/2$, so
+$q(H^c)\le 2\sum_i q_i(1-u_i)=e$. Add the maximum coordinate if necessary.
+This adds no light coordinate, so the $|H|$ largest light coordinates also
+suffice to leave at most $e$ mass outside. Hence $|R(e)|\le |H|$.
+Finite H\"older gives
+\[
+    \sum_{i\in R(e)}q_i^{2/3}
+    \le |R(e)|^{1/3}\left(\sum_{i\in R(e)}q_i\right)^{2/3},
+\]
+and the mass on $R(e)$ is at most one. Raising to the $3/2$ power proves
+the first bound, with $V(e)=0$ if the prefix is empty.
+
+\paragraph{Build a certificate from the quasinorm.}
+Let $S=\sum_{i\in R(d)}q_i^{2/3}$ and $D=2e-d>0$. If $S=0$, the
+maximum coordinate already carries at least $1-d$, so its indicator gives
+$B(e)\le1$. Otherwise set $b=D/S$. Keep coordinate $1$ together with
+those $i\in R(d)$ for which $r_i=q_i^{1/3}>b$.
+The removed mass from the prefix is at most
+$\sum_{r_i\le b}b r_i^2\le D$, and the initial omitted mass is at most $d$.
+The number of kept light coordinates is at most $S/b^2=S^3/D^2$. The
+indicator of the kept set has dot product at least $1-2e$ with $q$ and
+squared norm at most $1+S^3/D^2$. Lemma~\ref{lem:box} proves the second bound.
+
+\clearpage
+\section{Boundary examples and verification}
+For fixed $0<e<1/4$ and $e<\alpha<2e$, distribute light mass $\alpha$
+uniformly over $n$ coordinates and put $1-\alpha$ on one heavy coordinate.
+The heavy coordinate alone certifies $B(e)\le1$. But the number $m$ of
+retained light coordinates is $\lceil n(1-e/\alpha)\rceil$, so
+$V(e)=\alpha m^{3/2}/n$ grows proportionally to $\sqrt n$.
+Thus a uniform comparison with $B(e)$ at the same cutoff fails.
+
+For $e\downarrow0$, take $\alpha=4e$ and $n=\lceil e^{-4}\rceil$.
+The cap $c=2\alpha/n$ gives box coordinates $1$ on the heavy atom and
+$1/2$ on the light atoms. Hence $B(e)=\sqrt{1+n/4}$, while
+$V(e/16)\le4e\sqrt n$ and $e\sqrt n\ge1$. It follows that
+$B(e)/\max(1,V(e/16))\ge1/(8e)$; an inverse-linear loss cannot be
+removed from this direction. These examples do not assert optimal numerical
+constants.
+
+The accompanying Lean file verifies the finite box lower certificate,
+clamped cost equality and first crossing, support rounding, the finite quasinorm bound, and
+the threshold mass and size bounds. Countable extension and prefix
+bookkeeping are in this note. The independent derivations in the audit
+use a primal split and a sorted-tail bound, respectively. Exact Python
+replay checks finite distributions and both boundary families.
+
+\begin{thebibliography}{9}
+\bibitem{Canonne}
+C.~Canonne.
+\newblock Open Problem: Tight Characterization of Instance-Optimal Identity Testing.
+\newblock COLT, PMLR 247:5312--5316, 2024.
+\newblock \href{https://proceedings.mlr.press/v247/canonne24a.html}{Proceedings record}.
+\bibitem{BCG}
+E.~Blais, C.~L.~Canonne, and T.~Gur.
+\newblock Distribution testing lower bounds via reductions from communication complexity.
+\newblock ACM Transactions on Computation Theory 11(2), 2019.
+\newblock \href{https://cs.uwaterloo.ca/~eblais/assets/pdf/distribution_testing.pdf}{Author copy}.
+\bibitem{VV}
+G.~Valiant and P.~Valiant.
+\newblock An automatic inequality prover and instance optimal identity testing.
+\newblock SIAM Journal on Computing 46(1):429--455, 2017.
+\newblock \href{https://doi.org/10.1137/151002526}{DOI}.
+\end{thebibliography}
+\end{document}

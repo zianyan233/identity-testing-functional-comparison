@@ -1,0 +1,25 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+$ lake build
+⚠ [3128/3130] Built Lane26 (43s)
+warning: Lane26.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Lane26.lean: imports `Mathlib.Tactic.ByContra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Lane26.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Lane26.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Lane26.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Lane26.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Lane26.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Lane26.lean:209:0: 'Lane26.dot_le_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lane26.lean:210:0: 'Lane26.clamp_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lane26.lean:211:0: 'Lane26.clamp_first_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lane26.lean:212:0: 'Lane26.round_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lane26.lean:213:0: 'Lane26.vv_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lane26.lean:214:0: 'Lane26.trim_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3129/3130] Ran Lane26:irArts
+warning: Lane26.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Lane26.lean: imports `Mathlib.Tactic.ByContra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Lane26.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Lane26.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Lane26.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Lane26.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Lane26.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (3130 jobs).
