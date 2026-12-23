@@ -1,5 +1,7 @@
 # A direct comparison for instance-optimal identity testing
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25554464.svg)](https://doi.org/10.5281/zenodo.25554464)
+
 A local research note answering **Open Question 2** in Clément Canonne’s
 [COLT 2024 paper](https://proceedings.mlr.press/v247/canonne24a/canonne24a.pdf#page=4).
 This is the functional-comparison question, not a characterization of the
