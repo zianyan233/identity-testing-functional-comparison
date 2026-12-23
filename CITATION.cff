@@ -6,6 +6,8 @@ authors:
   - name: "Lane 26 research note"
 version: "1.0.0"
 date-released: 2026-12-15
+doi: "10.5281/zenodo.25554464"
+url: "https://doi.org/10.5281/zenodo.25554464"
 license: MIT
 references:
   - type: conference-paper
